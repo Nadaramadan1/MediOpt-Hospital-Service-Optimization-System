@@ -1,0 +1,33 @@
+﻿
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary solver files
+*.lp
+*.mps
+*.sol
+
+# Generated logs
+outputs/logs/*
+!outputs/logs/.gitkeep
+
+# Generated Python package metadata
+*.egg-info/
+build/
+dist/

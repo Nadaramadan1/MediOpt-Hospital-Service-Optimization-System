@@ -1,0 +1,16 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mediopt-hospital-optimization"
+version = "1.0.0"
+description = "MILP optimization system for Hospital Service Activation and Volume - Case 13"
+requires-python = ">=3.12"
+dependencies = [
+    "pulp[cbc]==4.3.1"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

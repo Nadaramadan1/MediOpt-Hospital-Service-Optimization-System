@@ -1,0 +1,6 @@
+﻿service,status,blocks,patients,opening_variable,service_value,opening_charge
+MRI,OPEN,5,100,1,80,7
+CT,CLOSED,0,0,0,0,0
+Ultrasound,OPEN,4,80,1,140,6
+X-ray,OPEN,4,80,1,108,7
+Laboratory,CLOSED,0,0,0,0,0

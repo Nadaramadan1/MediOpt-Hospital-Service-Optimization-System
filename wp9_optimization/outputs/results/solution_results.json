@@ -1,0 +1,86 @@
+{
+    "case_id": 13,
+    "case_name": "Hospital Service Activation and Volume",
+    "solver": "CBC",
+    "solver_status": "Optimal",
+    "objective_value": 308.0,
+    "objective_unit": "thousand EGP",
+    "total_open_services": 3,
+    "total_patients": 260,
+    "total_service_value": 328,
+    "total_opening_charges": 20,
+    "services": [
+        {
+            "service": "MRI",
+            "status": "OPEN",
+            "blocks": 5,
+            "patients": 100,
+            "opening_variable": 1,
+            "service_value": 80,
+            "opening_charge": 7
+        },
+        {
+            "service": "CT",
+            "status": "CLOSED",
+            "blocks": 0,
+            "patients": 0,
+            "opening_variable": 0,
+            "service_value": 0,
+            "opening_charge": 0
+        },
+        {
+            "service": "Ultrasound",
+            "status": "OPEN",
+            "blocks": 4,
+            "patients": 80,
+            "opening_variable": 1,
+            "service_value": 140,
+            "opening_charge": 6
+        },
+        {
+            "service": "X-ray",
+            "status": "OPEN",
+            "blocks": 4,
+            "patients": 80,
+            "opening_variable": 1,
+            "service_value": 108,
+            "opening_charge": 7
+        },
+        {
+            "service": "Laboratory",
+            "status": "CLOSED",
+            "blocks": 0,
+            "patients": 0,
+            "opening_variable": 0,
+            "service_value": 0,
+            "opening_charge": 0
+        }
+    ],
+    "resource_utilization": {
+        "clinical_staff": {
+            "usage": 45.0,
+            "capacity": 45,
+            "remaining": 0.0
+        },
+        "equipment_time": {
+            "usage": 47.0,
+            "capacity": 56,
+            "remaining": 9.0
+        },
+        "operating_budget": {
+            "usage": 21.0,
+            "capacity": 53,
+            "remaining": 32.0
+        },
+        "maintenance_time": {
+            "usage": 60.0,
+            "capacity": 61,
+            "remaining": 1.0
+        },
+        "patient_flow": {
+            "usage": 52.0,
+            "capacity": 55,
+            "remaining": 3.0
+        }
+    }
+}

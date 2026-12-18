@@ -1,0 +1,92 @@
+
+{
+  "case_id": 13,
+  "case_name": "Hospital Service Activation and Volume",
+  "currency": "EGP",
+  "value_unit": "thousand EGP",
+  "patient_block_size": 20,
+  "max_open_services": 3,
+
+  "services": {
+    "MRI": {
+      "value_per_block": 16,
+      "opening_charge": 7
+    },
+    "CT": {
+      "value_per_block": 21,
+      "opening_charge": 11
+    },
+    "Ultrasound": {
+      "value_per_block": 35,
+      "opening_charge": 6
+    },
+    "X-ray": {
+      "value_per_block": 27,
+      "opening_charge": 7
+    },
+    "Laboratory": {
+      "value_per_block": 17,
+      "opening_charge": 11
+    }
+  },
+
+  "resources": {
+    "clinical_staff": {
+      "capacity": 45,
+      "usage_per_block": {
+        "MRI": 1,
+        "CT": 4,
+        "Ultrasound": 7,
+        "X-ray": 3,
+        "Laboratory": 2
+      }
+    },
+    "equipment_time": {
+      "capacity": 56,
+      "usage_per_block": {
+        "MRI": 7,
+        "CT": 4,
+        "Ultrasound": 1,
+        "X-ray": 2,
+        "Laboratory": 2
+      }
+    },
+    "operating_budget": {
+      "capacity": 53,
+      "usage_per_block": {
+        "MRI": 1,
+        "CT": 4,
+        "Ultrasound": 3,
+        "X-ray": 1,
+        "Laboratory": 6
+      }
+    },
+    "maintenance_time": {
+      "capacity": 61,
+      "usage_per_block": {
+        "MRI": 4,
+        "CT": 5,
+        "Ultrasound": 3,
+        "X-ray": 7,
+        "Laboratory": 4
+      }
+    },
+    "patient_flow": {
+      "capacity": 55,
+      "usage_per_block": {
+        "MRI": 4,
+        "CT": 1,
+        "Ultrasound": 2,
+        "X-ray": 6,
+        "Laboratory": 7
+      }
+    }
+  },
+
+  "decision_variable_rules": {
+    "minimum_blocks_if_open": 2,
+    "maximum_blocks_if_open": 6,
+    "blocks_type": "integer",
+    "open_indicator_type": "binary"
+  }
+}
