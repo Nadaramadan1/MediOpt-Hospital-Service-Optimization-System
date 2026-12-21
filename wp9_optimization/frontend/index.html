@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediOpt — Diagnostic Services Planning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-mark">+</div>
+        <div>
+          <h1>MediOpt Hospital System</h1>
+          <p>Diagnostic Services Capacity &amp; Weekly Scheduling</p>
+        </div>
+      </div>
+      <div class="status-pill" id="api-status">Ready</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls Sidebar -->
+    <aside class="card sidebar">
+      <h2>Weekly Resource Limits</h2>
+      <p class="hint">Adjust hospital capacities and recalculate the optimal plan.</p>
+
+      <div class="field">
+        <div class="field-label">
+          <label for="clinical_staff">Clinical Staff (×10 hrs)</label>
+          <span id="val-clinical">45</span>
+        </div>
+        <input type="range" id="clinical_staff" min="10" max="80" value="45" />
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <label for="equipment_time">Equipment Time (×10 hrs)</label>
+          <span id="val-equipment">56</span>
+        </div>
+        <input type="range" id="equipment_time" min="10" max="90" value="56" />
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <label for="operating_budget">Operating Budget (k EGP)</label>
+          <span id="val-budget">53</span>
+        </div>
+        <input type="range" id="operating_budget" min="10" max="90" value="53" />
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <label for="maintenance_time">Maintenance Time (hrs)</label>
+          <span id="val-maintenance">61</span>
+        </div>
+        <input type="range" id="maintenance_time" min="10" max="90" value="61" />
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <label for="patient_flow">Patient Flow (units)</label>
+          <span id="val-flow">55</span>
+        </div>
+        <input type="range" id="patient_flow" min="10" max="90" value="55" />
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <label for="max_open_services">Max Open Services</label>
+          <span id="val-maxopen">3</span>
+        </div>
+        <input type="range" id="max_open_services" min="1" max="5" value="3" />
+      </div>
+
+      <div class="actions">
+        <button id="run-btn" class="btn-primary">Calculate Plan</button>
+        <button id="reset-btn" class="btn-secondary">Reset</button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <section class="content">
+      <div class="stats-row">
+        <div class="card stat">
+          <span class="stat-label">Net Contribution</span>
+          <strong class="stat-value primary" id="kpi-obj">—</strong>
+          <span class="stat-unit">Thousand EGP / week</span>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">Patients Served</span>
+          <strong class="stat-value" id="kpi-patients">—</strong>
+          <span class="stat-unit">Weekly capacity</span>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">Active Services</span>
+          <strong class="stat-value" id="kpi-open">—</strong>
+          <span class="stat-unit">Diagnostic units open</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Recommended Service Allocation</h2>
+          <span id="status-msg" class="hint">Loading baseline plan...</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Status</th>
+                <th class="num">Blocks</th>
+                <th class="num">Patients</th>
+                <th class="num">Value (k EGP)</th>
+                <th class="num">Opening Cost</th>
+              </tr>
+            </thead>
+            <tbody id="services-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Resource Utilization (%)</h2>
+          <span class="hint">Blue: normal load · Red: at full capacity (100%)</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="utilChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
